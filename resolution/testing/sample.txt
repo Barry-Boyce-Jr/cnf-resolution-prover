@@ -1,0 +1,7 @@
+KNOWLEDGE_BASE
+A ~B C
+~A B
+~C
+A B ~C
+QUERY
+A

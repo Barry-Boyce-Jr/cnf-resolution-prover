@@ -10,6 +10,7 @@ from parser import parse
 from metrics import CLAUSES_GENERATED, RESOLUTIONS_PERFORMED, MAX_QUEUE_SIZE, SOLVE_STATUS, TRACE
 from clause import FROM_KB, FROM_NEGATED_QUERY, format_clause
 from algorithms.naive import naive
+from algorithms.pruned import pruned
 
 REQUIRED_ARGS = 5
 
@@ -42,7 +43,7 @@ def main():
     if algorithm == "resolution-naive":
         result = naive(initial_clauses)
     elif algorithm == "resolution-pruned":
-        return
+        result = pruned(initial_clauses)
 
     #writes trace to output file
     with open(output_file, "w") as file:

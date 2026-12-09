@@ -13,7 +13,7 @@ from metrics import make_metrics, make_result, CLAUSES_GENERATED, MAX_QUEUE_SIZE
 # Description:
 # Parameters:
 # Return Value:
-def start_trace(initial_clauses, metrics):
+def start_trace(initial_clauses):
     #stores each clause with its origin, and stores the line number of each clause
     trace = []
     line_numbers = {}
@@ -24,8 +24,6 @@ def start_trace(initial_clauses, metrics):
         #saves the clauses line number, which is the length of the trace after adding it
         line_numbers[clause] = len(trace)
 
-    #sets max queue size to how many starting clauses there are
-    metrics[MAX_QUEUE_SIZE] = len(trace)
     return trace, line_numbers
 
 # Function Name: add_resolved_clause
@@ -39,9 +37,6 @@ def add_resolved_clause(trace, line_numbers, resolved_clause, parents, metrics):
 
     #adds to count of clauses generated
     metrics[CLAUSES_GENERATED] = metrics[CLAUSES_GENERATED] + 1
-
-    #saves the most clauses held by trace
-    metrics[MAX_QUEUE_SIZE] = max(metrics[MAX_QUEUE_SIZE], len(trace))
 
 # Function Name: pl_resolution
 # Description:
@@ -86,9 +81,10 @@ def naive(initial_clauses):
     #metrics reset every search
     metrics = make_metrics()
     #puts the starting clauses into trace
-    trace, line_numbers = start_trace(initial_clauses, metrics)
+    trace, line_numbers = start_trace(initial_clauses)
     #resolves until the empty clause is found or nothing new is found
     pl_resolution(trace, line_numbers, metrics)
-
+    #saves the most clauses held by trace
+    metrics[MAX_QUEUE_SIZE] = len(trace)
     #builds the result from trace and metrics
     return make_result(trace, metrics)

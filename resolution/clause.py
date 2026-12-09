@@ -115,3 +115,25 @@ def make_initial_clauses(kb, query_literals):
 # Return Value:
 def get_origin(initial_clauses, clause):
     return initial_clauses[ORIGINS][clause]
+
+# Function Name: is_tautology
+# Description:
+# Parameters:
+# Return Value: 
+def is_tautology(clause):
+    #a clause with a literal and its negation is always true
+    for literal in clause:
+        if negate_literal(literal) in clause:
+            return True
+    return False
+
+# Function Name: is_superset
+# Description:
+# Parameters:
+# Return Value: 
+def is_superset(clause, derived_clause):
+    #returns false if a literal in the derived clause isn't in the clause
+    for literal in derived_clause:
+        if literal not in clause:
+            return False
+    return True

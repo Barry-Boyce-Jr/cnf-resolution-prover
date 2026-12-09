@@ -1,0 +1,12 @@
+KNOWLEDGE_BASE
+p1h1 p1h2
+p2h1 p2h2
+p3h1 p3h2
+~p1h1 ~p2h1
+~p1h1 ~p3h1
+~p2h1 ~p3h1
+~p1h2 ~p2h2
+~p1h2 ~p3h2
+~p2h2 ~p3h2
+QUERY
+p1h1

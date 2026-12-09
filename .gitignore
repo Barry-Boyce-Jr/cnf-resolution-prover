@@ -1,1 +1,8 @@
 __pycache__/
+*.pyc
+*.bundle
+last_output.txt
+last_result.csv
+output.txt
+result.csv
+.vscode/

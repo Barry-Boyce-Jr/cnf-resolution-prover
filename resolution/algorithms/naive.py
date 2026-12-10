@@ -10,9 +10,10 @@ from resolve import resolve
 from metrics import make_metrics, make_result, CLAUSES_GENERATED, MAX_QUEUE_SIZE
 
 # Function Name: start_trace
-# Description:
-# Parameters:
-# Return Value:
+# Description:   adds every starting clause to the trace in sorted order with its
+#                origin, and saves each clause's line number
+# Parameters:    initial_clauses - dict of starting clauses and their origins
+# Return Value:  trace list and dict of each clause's line number
 def start_trace(initial_clauses):
     #stores each clause with its origin, and stores the line number of each clause
     trace = []
@@ -27,9 +28,14 @@ def start_trace(initial_clauses):
     return trace, line_numbers
 
 # Function Name: add_resolved_clause
-# Description:
-# Parameters:
-# Return Value:  
+# Description:   adds a resolved clause and its parents to the trace, and saves
+#                its line number
+# Parameters:    trace - list of every clause and where it came from
+#                line_numbers - dict of each clause's line number in the trace
+#                resolved_clause - newly resolved clause
+#                parents - line numbers of the two clauses it was resolved from
+#                metrics - metrics dict
+# Return Value:  none
 def add_resolved_clause(trace, line_numbers, resolved_clause, parents, metrics):
     #stores resolved clause and parents into trace
     trace.append((resolved_clause, parents))
@@ -39,9 +45,12 @@ def add_resolved_clause(trace, line_numbers, resolved_clause, parents, metrics):
     metrics[CLAUSES_GENERATED] = metrics[CLAUSES_GENERATED] + 1
 
 # Function Name: pl_resolution
-# Description:
-# Parameters:
-# Return Value:
+# Description:   resolves every pair of clauses in the trace each pass and adds the
+#                new ones, until the empty clause is found or nothing new is found
+# Parameters:    trace - list of every clause and where it came from
+#                line_numbers - dict of each clause's line number in the trace
+#                metrics - metrics dict
+# Return Value:  none
 def pl_resolution(trace, line_numbers, metrics):
     while True:
         #stores the new resolved clauses found with their parents
@@ -74,9 +83,11 @@ def pl_resolution(trace, line_numbers, metrics):
             add_resolved_clause(trace, line_numbers, resolved_clause, new[resolved_clause], metrics)
 
 # Function Name: naive
-# Description:
-# Parameters:
-# Return Value:
+# Description:   plain resolution, resolves every pair of clauses each pass and
+#                keeps every new clause
+# Parameters:    initial_clauses - dict of starting clauses and their origins
+# Return Value:  dict with clauses_generated, resolutions_performed, max_queue_size,
+#                solve_status, and the trace
 def naive(initial_clauses):
     #metrics reset every search
     metrics = make_metrics()

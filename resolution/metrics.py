@@ -30,9 +30,12 @@ def make_metrics():
     }
 
 # Function Name: make_result
-# Description:
-# Parameters:
-# Return Value:
+# Description:   sets the solve status by checking if the last clause in the trace
+#                is the empty clause, and puts it together with the metrics
+# Parameters:    trace - list of every clause and where it came from
+#                metrics - metrics dict
+# Return Value:  dict with clauses_generated, resolutions_performed, max_queue_size,
+#                solve_status, and the trace
 def make_result(trace, metrics):
     #if an empty clause is derived, it means the status of the query is proved
     last_clause, last_source = trace[-1]

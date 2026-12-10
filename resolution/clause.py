@@ -24,9 +24,9 @@ CLAUSES = "clauses"
 ORIGINS = "origins"
 
 # Function Name: negate_literal
-# Description: negates a literal (positive to negative or negative to positive)
-# Parameters:
-# Return Value:
+# Description:   negates a literal (positive to negative or negative to positive)
+# Parameters:    literal - literal to negate
+# Return Value:  negated literal
 def negate_literal(literal):
     #if the literal is negated, return the positive literal
     if literal[FIRST] == NEGATION:
@@ -35,9 +35,9 @@ def negate_literal(literal):
     return NEGATION + literal
 
 # Function Name: negate_query
-# Description: Negates the literals in the query and makes each literal its own clause
-# Parameters:
-# Return Value:
+# Description:   negates the literals in the query and makes each literal its own clause
+# Parameters:    query_literals - list of literals from the query line
+# Return Value:  list of negated query clauses
 def negate_query(query_literals):
     negated = []
     for literal in query_literals:
@@ -45,24 +45,24 @@ def negate_query(query_literals):
     return negated
 
 # Function Name: make_clause
-# Description: Creates a clause of literals as a frozenset
-# Parameters:
-# Return Value:
+# Description:   creates a clause of literals as a frozenset
+# Parameters:    literals - list of literals
+# Return Value:  clause as a frozenset
 def make_clause(literals):
     return frozenset(literals)
 
 # Function Name: clause_order
-# Description: Orders sets of clauses by length (smallest to largest)
-#              and alphabetical order of the literals within a clause
-# Parameters:
-# Return Value:
+# Description:   gives the order of a clause, by length (smallest to largest)
+#                and then alphabetical order of the literals within the clause
+# Parameters:    clause - clause to order
+# Return Value:  tuple of the clause length and its sorted literals
 def clause_order(clause):
     return (len(clause), tuple(sorted(clause)))
 
 # Function Name: format_clause
-# Description: Sorts literals lexicographically
-# Parameters:
-# Return Value:
+# Description:   turns a clause into a line of literals sorted lexicographically
+# Parameters:    clause - clause to format
+# Return Value:  sorted literals as a string, or EMPTY if the clause is empty
 def format_clause(clause):
     #if a clause is empty, the word "EMPTY" is returned
     if len(clause) == EMPTY_LENGTH:
@@ -70,9 +70,9 @@ def format_clause(clause):
     return " ".join(sorted(clause))
 
 # Function Name: sort_clauses
-# Description: Sorts the clauses first by length and then lexicographically
-# Parameters:
-# Return Value:
+# Description:   sorts the clauses first by length and then lexicographically
+# Parameters:    clauses - clauses to sort
+# Return Value:  sorted list of clauses
 def sort_clauses(clauses):
     #pairs clauses with it's length and a list of the literals within a clause in alphabetical order
     #sorts this pairing by length, and then lexicographically if the same length
@@ -88,9 +88,11 @@ def sort_clauses(clauses):
     return ordered
 
 # Function Name: make_initial_clauses
-# Description: 
-# Parameters:
-# Return Value:
+# Description:   makes the starting clauses from the knowledge base and the
+#                negated query, and saves where each clause came from
+# Parameters:    kb - list of literal lists, one for each knowledge base line
+#                query_literals - list of literals from the query line
+# Return Value:  dict with the sorted starting clauses and where each one came from
 def make_initial_clauses(kb, query_literals):
     #stores where each clause originates from once each
     origins = {}
@@ -110,16 +112,17 @@ def make_initial_clauses(kb, query_literals):
     }
 
 # Function Name: get_origin
-# Description: returns whether a clause came from KB or NEGATED_QUERY
-# Parameters:
-# Return Value:
+# Description:   returns whether a clause came from KB or NEGATED_QUERY
+# Parameters:    initial_clauses - dict of starting clauses and their origins
+#                clause - clause to look up
+# Return Value:  KB or NEGATED_QUERY
 def get_origin(initial_clauses, clause):
     return initial_clauses[ORIGINS][clause]
 
 # Function Name: is_tautology
-# Description:
-# Parameters:
-# Return Value: 
+# Description:   checks if a clause has a literal and its negation
+# Parameters:    clause - clause to check
+# Return Value:  True if the clause is a tautology, False if not
 def is_tautology(clause):
     #a clause with a literal and its negation is always true
     for literal in clause:
@@ -128,9 +131,10 @@ def is_tautology(clause):
     return False
 
 # Function Name: is_superset
-# Description:
-# Parameters:
-# Return Value: 
+# Description:   checks if a clause has every literal in the derived clause
+# Parameters:    clause - clause to check
+#                derived_clause - newly resolved clause
+# Return Value:  True if the clause is a superset of the derived clause, False if not
 def is_superset(clause, derived_clause):
     #returns false if a literal in the derived clause isn't in the clause
     for literal in derived_clause:

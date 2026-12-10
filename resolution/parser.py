@@ -16,8 +16,8 @@ FIRST = 0
 
 # Function Name: parse
 # Description: reads input file line by line, and sorts each line into knowledge base or query
-# Parameters:
-# Return Value:  
+# Parameters:    file_path - path to the input file
+# Return Value:  dict with the starting clauses in order and where each one came from
 def parse(file_path):
     kb = []
     query_literals = []

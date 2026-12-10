@@ -12,9 +12,10 @@ from metrics import make_metrics, make_result, MAX_QUEUE_SIZE
 from algorithms.naive import start_trace, add_resolved_clause
 
 # Function Name: make_queue
-# Description:
-# Parameters:
-# Return Value:
+# Description:   puts every starting clause that isn't a tautology into a priority
+#                queue, ordered by length and then lexicographically
+# Parameters:    trace - list of every clause and where it came from
+# Return Value:  priority queue of starting clauses
 def make_queue(trace):
     queue = []
     #goes through every starting clause
@@ -25,9 +26,13 @@ def make_queue(trace):
     return queue
 
 # Function Name: remove_supersets
-# Description:
-# Parameters:
-# Return Value:
+# Description:   removes every clause already resolved or still in the queue that
+#                has every literal in the resolved clause
+# Parameters:    resolved_clause - newly resolved clause
+#                used - list of clauses already resolved
+#                in_queue - set of clauses still in the queue
+#                removed - set of removed clauses
+# Return Value:  none
 def remove_supersets(resolved_clause, used, in_queue, removed):
     #checks the clauses already resolved
     for clause in used:
@@ -41,9 +46,13 @@ def remove_supersets(resolved_clause, used, in_queue, removed):
             in_queue.discard(clause)
 
 # Function Name: unit_preference_resolution
-# Description:
-# Parameters:
-# Return Value:
+# Description:   takes the shortest clause off the queue and resolves it with every
+#                clause already resolved, until the empty clause is found or the
+#                queue is empty
+# Parameters:    trace - list of every clause and where it came from
+#                line_numbers - dict of each clause's line number in the trace
+#                metrics - metrics dict
+# Return Value:  none
 def unit_preference_resolution(trace, line_numbers, metrics):
     queue = make_queue(trace)
 
@@ -104,9 +113,11 @@ def unit_preference_resolution(trace, line_numbers, metrics):
             metrics[MAX_QUEUE_SIZE] = max(metrics[MAX_QUEUE_SIZE], len(in_queue))
 
 # Function Name: pruned
-# Description:
-# Parameters:
-# Return Value:
+# Description:   resolution with unit preference and subsumption deletion, resolves
+#                the shortest clause first and removes supersets of new clauses
+# Parameters:    initial_clauses - dict of starting clauses and their origins
+# Return Value:  dict with clauses_generated, resolutions_performed, max_queue_size,
+#                solve_status, and the trace
 def pruned(initial_clauses):
     #metrics reset every search
     metrics = make_metrics()

@@ -9,9 +9,11 @@ from clause import negate_literal, make_clause
 from metrics import RESOLUTIONS_PERFORMED
 
 # Function Name: resolve
-# Description:
-# Parameters:
-# Return Value:
+# Description: resolves two clauses and makes a new clause for each pair of opposite literals
+# Parameters:    clause_1 - first clause
+#                clause_2 - second clause
+#                metrics - metrics dict
+# Return Value: list of resolved clauses, or empty if nothing is resolved
 def resolve(clause_1, clause_2, metrics):
     resolvents = []
 
